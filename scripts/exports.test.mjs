@@ -12,9 +12,6 @@ for(const entry of read('catalog.json').presets)test(entry.name+': paths, native
   for(const old of baseline[entry.id]){
     const t=ids.get(old.id);assert.ok(t,old.id);
     const expected={...old};
-    if(old.module==='typography'&&old.submodule!=='tracking'&&(old.unit==='rem'||old.unit==='em')){
-      expected.value=Number((old.value*16).toFixed(4));expected.unit='px';expected.displayValue=`${expected.value}px`;
-    }
     for(const key of ['name','figmaName','type','unit','displayValue'])assert.equal(t[key],expected[key],key+' '+old.id);
     assert.deepEqual(t.value,expected.value);
     if(old.reference)assert.equal(t.reference,old.reference,'preserve existing alias');

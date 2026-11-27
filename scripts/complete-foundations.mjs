@@ -58,7 +58,7 @@ export function completeFoundations(preset,modules){
   for(const key of ['borderWidth','borderStyle','opacity'])preset.capabilities.layout[key]=layout.submodules.some(g=>g.id===key&&g.variables.length);
   preset.capabilities.layout.breakpoints=layout.submodules.some(g=>g.id==='breakpoints'&&g.variables.length);
   preset.capabilities.typography.letterSpacing=type.submodules.some(g=>g.variables.some(v=>/tracking|letter-spacing/.test(v.name)));
-  const sources=preset.id==='bootstrap'?['https://github.com/twbs/bootstrap/blob/v5.3.3/scss/_utilities.scss']:preset.id==='bulma'?['https://github.com/jgthms/bulma/blob/1.0.2/sass/utilities/controls.scss','https://github.com/jgthms/bulma/blob/1.0.2/sass/form/shared.scss','https://bulma.io/documentation/elements/button/']:[];
+  const sources=preset.id==='bootstrap'?['https://github.com/twbs/bootstrap/blob/v5.3.9/scss/_utilities.scss']:preset.id==='bulma'?['https://github.com/jgthms/bulma/blob/1.0.4/sass/utilities/controls.scss','https://github.com/jgthms/bulma/blob/1.0.4/sass/form/shared.scss','https://bulma.io/documentation/elements/button/']:[];
   for(const url of sources)if(!preset.metadata.sources.some(s=>s.url===url))preset.metadata.sources.push({url,version:preset.metadata.version});
   return {preset,modules};
 }

@@ -359,7 +359,7 @@
       "type": "FLOAT",
       "value": 0.875,
       "unit": "rem",
-      "displayValue": ".875rem"
+      "displayValue": "0.875rem"
     },
     {
       "id": "typography.sizes.font-size-lg",
@@ -3202,8 +3202,8 @@
       "name": "--color-zinc-50",
       "figmaName": "Colors/Zinc/--color-zinc-50",
       "type": "COLOR",
-      "value": "oklch(98.5% 0 0)",
-      "displayValue": "oklch(98.5% 0 0)",
+      "value": "oklch(98.5% 0 none)",
+      "displayValue": "oklch(98.5% 0 none)",
       "preview": "oklch(98.5% 0 0)"
     },
     {
@@ -3323,8 +3323,8 @@
       "name": "--color-neutral-50",
       "figmaName": "Colors/Neutral/--color-neutral-50",
       "type": "COLOR",
-      "value": "oklch(98.5% 0 0)",
-      "displayValue": "oklch(98.5% 0 0)",
+      "value": "oklch(98.5% 0 none)",
+      "displayValue": "oklch(98.5% 0 none)",
       "preview": "oklch(98.5% 0 0)"
     },
     {
@@ -3334,8 +3334,8 @@
       "name": "--color-neutral-100",
       "figmaName": "Colors/Neutral/--color-neutral-100",
       "type": "COLOR",
-      "value": "oklch(97% 0 0)",
-      "displayValue": "oklch(97% 0 0)",
+      "value": "oklch(97% 0 none)",
+      "displayValue": "oklch(97% 0 none)",
       "preview": "oklch(97% 0 0)"
     },
     {
@@ -3345,8 +3345,8 @@
       "name": "--color-neutral-200",
       "figmaName": "Colors/Neutral/--color-neutral-200",
       "type": "COLOR",
-      "value": "oklch(92.2% 0 0)",
-      "displayValue": "oklch(92.2% 0 0)",
+      "value": "oklch(92.2% 0 none)",
+      "displayValue": "oklch(92.2% 0 none)",
       "preview": "oklch(92.2% 0 0)"
     },
     {
@@ -3356,8 +3356,8 @@
       "name": "--color-neutral-300",
       "figmaName": "Colors/Neutral/--color-neutral-300",
       "type": "COLOR",
-      "value": "oklch(87% 0 0)",
-      "displayValue": "oklch(87% 0 0)",
+      "value": "oklch(87% 0 none)",
+      "displayValue": "oklch(87% 0 none)",
       "preview": "oklch(87% 0 0)"
     },
     {
@@ -3367,8 +3367,8 @@
       "name": "--color-neutral-400",
       "figmaName": "Colors/Neutral/--color-neutral-400",
       "type": "COLOR",
-      "value": "oklch(70.8% 0 0)",
-      "displayValue": "oklch(70.8% 0 0)",
+      "value": "oklch(70.8% 0 none)",
+      "displayValue": "oklch(70.8% 0 none)",
       "preview": "oklch(70.8% 0 0)"
     },
     {
@@ -3378,8 +3378,8 @@
       "name": "--color-neutral-500",
       "figmaName": "Colors/Neutral/--color-neutral-500",
       "type": "COLOR",
-      "value": "oklch(55.6% 0 0)",
-      "displayValue": "oklch(55.6% 0 0)",
+      "value": "oklch(55.6% 0 none)",
+      "displayValue": "oklch(55.6% 0 none)",
       "preview": "oklch(55.6% 0 0)"
     },
     {
@@ -3389,8 +3389,8 @@
       "name": "--color-neutral-600",
       "figmaName": "Colors/Neutral/--color-neutral-600",
       "type": "COLOR",
-      "value": "oklch(43.9% 0 0)",
-      "displayValue": "oklch(43.9% 0 0)",
+      "value": "oklch(43.9% 0 none)",
+      "displayValue": "oklch(43.9% 0 none)",
       "preview": "oklch(43.9% 0 0)"
     },
     {
@@ -3400,8 +3400,8 @@
       "name": "--color-neutral-700",
       "figmaName": "Colors/Neutral/--color-neutral-700",
       "type": "COLOR",
-      "value": "oklch(37.1% 0 0)",
-      "displayValue": "oklch(37.1% 0 0)",
+      "value": "oklch(37.1% 0 none)",
+      "displayValue": "oklch(37.1% 0 none)",
       "preview": "oklch(37.1% 0 0)"
     },
     {
@@ -3411,8 +3411,8 @@
       "name": "--color-neutral-800",
       "figmaName": "Colors/Neutral/--color-neutral-800",
       "type": "COLOR",
-      "value": "oklch(26.9% 0 0)",
-      "displayValue": "oklch(26.9% 0 0)",
+      "value": "oklch(26.9% 0 none)",
+      "displayValue": "oklch(26.9% 0 none)",
       "preview": "oklch(26.9% 0 0)"
     },
     {
@@ -3422,8 +3422,8 @@
       "name": "--color-neutral-900",
       "figmaName": "Colors/Neutral/--color-neutral-900",
       "type": "COLOR",
-      "value": "oklch(20.5% 0 0)",
-      "displayValue": "oklch(20.5% 0 0)",
+      "value": "oklch(20.5% 0 none)",
+      "displayValue": "oklch(20.5% 0 none)",
       "preview": "oklch(20.5% 0 0)"
     },
     {
@@ -3433,8 +3433,8 @@
       "name": "--color-neutral-950",
       "figmaName": "Colors/Neutral/--color-neutral-950",
       "type": "COLOR",
-      "value": "oklch(14.5% 0 0)",
-      "displayValue": "oklch(14.5% 0 0)",
+      "value": "oklch(14.5% 0 none)",
+      "displayValue": "oklch(14.5% 0 none)",
       "preview": "oklch(14.5% 0 0)"
     },
     {
@@ -3587,8 +3587,8 @@
       "name": "--font-sans",
       "figmaName": "Typography/Family/--font-sans",
       "type": "STRING",
-      "value": "ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
-      "displayValue": "ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'"
+      "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
+      "displayValue": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'"
     },
     {
       "id": "typography.family.--font-serif",

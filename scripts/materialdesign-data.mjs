@@ -56,11 +56,6 @@ export function buildMaterialDesignPreset() {
     const expr=expression(versioned('md-sys-typescale'),token);
     const ref=expr.match(/'md-ref-typeface',\s*'([^']+)'/)?.[1];
     const data=ref ? {...scalar(versioned('md-ref-typeface'),ref),reference:refId(ref)} : scalar(versioned('md-sys-typescale'),token);
-    if (!ref && data.unit === 'rem') {
-      data.value = Number((data.value * 16).toFixed(4));
-      data.unit = 'px';
-      data.displayValue = `${data.value}px`;
-    }
     const group=roles.find(g=>token.startsWith(`${g.id}-`));
     group.variables.push(variable('typography',group.id,'md-sys-typescale',token,data));
   }
@@ -83,7 +78,7 @@ export function buildMaterialDesignPreset() {
   const filenames=['md-sys-color','md-sys-typescale','md-ref-typeface','md-sys-shape','md-ref-palette'];
   const preset={schemaVersion:1,id:'materialdesign',metadata:{
     name:'Material Design',version:MATERIAL_VERSION,
-    description:'Material Design 3, official Material Web v2.5.0 tokens (Google Material 3 v0.192). Default light color scheme; typography and shape dimensions in px.',
+    description:'Material Design 3, official Material Web v2.5.0 tokens (Google Material 3 v0.192). Default light color scheme; native rem typography and px shapes. Use the converter when generating Figma variables.',
     sources:filenames.flatMap(name=>[`tokens/_${name}.scss`,`tokens/versions/v0_192/_${name}.scss`]).map(path=>({url:`https://github.com/material-components/material-web/blob/${MATERIAL_COMMIT}/${path}`,version:`@material/web ${MATERIAL_VERSION}; Google Material 3 v0.192; commit ${MATERIAL_COMMIT}`})),
   },capabilities:{colors:{groups:colorGroups},typography:{fontFamily:true,baseSize:true,typeScale:true,lineHeight:true},layout:{grid:false,breakpoints:false,spacing:false,radius:true,tokens:false}},modules:modules.map(m=>({id:m.module,path:`${m.module}.json`}))};
   const upgraded=upgradeFoundations(preset,modules);

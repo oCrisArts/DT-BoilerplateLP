@@ -76,29 +76,24 @@ test('framework fixtures retain upstream values and native units', () => {
   assert.equal(bulma['colors.roles.primary'].value, 'hsl(171, 100%, 41%)');
   assert.equal(bulma['layout.breakpoints.desktop'].value, 1024);
   assert.equal(bulma['layout.radius.radius-medium'].unit, 'em');
-  assert.equal(bulma['typography.sizes.body-size'].unit, 'px');
+  assert.equal(bulma['typography.sizes.body-size'].unit, 'em');
+  assert.equal(bs['typography.sizes.font-size-base'].unit, 'rem');
+  assert.equal(tw['typography.sizes.--text-base'].unit, 'rem');
 });
 
-test('all preset font sizes and absolute line heights use px for Figma', () => {
+test('external presets expose a configurable converter for relative CSS units', () => {
   for (const entry of catalog.presets) {
     const { modules } = load(entry.id);
     const typography = modules.find(module => module.module === 'typography');
-    const tokens = typography.submodules.flatMap(group => group.variables);
-    for (const token of tokens) {
-      if (token.unit === 'rem' || token.unit === 'em') {
-        assert.equal(typography.submodules.find(group => group.variables.includes(token)).id, 'tracking', `${entry.id}: ${token.name}`);
-      }
-    }
-    const byId = new Map(tokens.map(token => [token.id, token]));
-    for (const id of typography.configuration.typeScale.steps) assert.equal(byId.get(id).unit, 'px', `${entry.id}: ${id}`);
-    for (const id of typography.configuration.lineHeight.options || []) {
-      const token = byId.get(id);
-      if (token.unit) assert.equal(token.unit, 'px', `${entry.id}: ${id}`);
+    const hasRelativeUnits = modules.some(module => module.submodules.some(group => group.variables.some(token => token.unit === 'rem' || token.unit === 'em')));
+    if (entry.id === 'starttoken') assert.deepEqual(typography.configuration.converter, { default: 16, customizable: true });
+    else {
+      assert.ok(hasRelativeUnits, `${entry.id} should preserve upstream relative units`);
+      assert.deepEqual(typography.configuration.converter, { default: 16, customizable: true });
     }
   }
-  const bulma = Object.fromEntries(load('bulma').modules.flatMap(module => module.submodules.flatMap(group => group.variables)).map(token => [token.id, token]));
-  assert.equal(bulma['typography.sizes.body-size'].displayValue, '16px');
-  assert.equal(bulma['typography.sizes.size-1'].displayValue, '48px');
+  const versions = Object.fromEntries(catalog.presets.map(entry => [entry.id, load(entry.id).preset.metadata.version]));
+  assert.deepEqual(versions, { bootstrap: '5.3.9', tailwindcss: '4.3.5', materialdesign: '2.5.0', bulma: '1.0.4', starttoken: '1.0.0' });
 });
 
 test('StartToken foundations upgrade migrates legacy families and remains idempotent',()=>{

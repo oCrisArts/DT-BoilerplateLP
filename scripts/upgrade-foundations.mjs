@@ -5,6 +5,11 @@ const read = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 const write = (path, data) => writeFileSync(new URL(path, root), JSON.stringify(data, null, 2) + '\n');
 export function upgradeFoundations(preset, modules) {
   const typography = modules.find(m => m.module === 'typography');
+  if (modules.some(module => module.submodules.some(group => group.variables.some(v => v.unit === 'rem' || v.unit === 'em')))) {
+    typography.configuration.converter = { default: 16, customizable: true };
+  } else {
+    delete typography.configuration.converter;
+  }
   if (preset.id === 'starttoken') {
     const group=typography.submodules.find(s=>s.id==='family');
     const primary=group.variables.find(v=>v.name==='font-family-primary') || group.variables.find(v=>v.name==='font-family-sans');
