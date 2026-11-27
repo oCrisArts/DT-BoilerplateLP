@@ -52,6 +52,7 @@ export function parseColor(raw: string): RGBA | null {
   const match = s.match(/^(rgba?|hsla?|oklch)\(([^)]+)\)$/i);
   if (!match) return null;
   const parts = match[2].trim().split(/[\s,/]+/);
+  if (/^oklch$/i.test(match[1]) && parts[2]?.toLowerCase() === 'none') parts[2] = '0';
   if (parts.length < 3 || parts.length > 4 || parts.some(p=>!/^[-+]?(?:\d*\.)?\d+(?:%|deg)?$/.test(p))) return null;
   const [x,y,z] = parts.map(parseFloat), alpha = parts[3] ? parseFloat(parts[3])/(parts[3].includes('%')?100:1) : 1;
   if (alpha < 0 || alpha > 1) return null;
@@ -63,6 +64,10 @@ export function parseColor(raw: string): RGBA | null {
   }
   if (/^hsl/i.test(match[1])) return y<0||y>100||z<0||z>100 ? null : hslToRgb(h,y/100,z/100,alpha);
   return fromOklch(x/(parts[0].includes('%')?100:1),y,z,alpha);
+}
+export function presetColor(variable: Variable): RGBA | null {
+  if (typeof variable.value === 'object') return variable.value;
+  return parseColor(variable.displayValue);
 }
 export function colorValue(rgb: RGBA, original: Variable): string {
   if (original.displayValue.startsWith('oklch')) { const c=oklch(rgb); return `oklch(${round(c.l*100)}% ${round(c.c)} ${round(c.h)}${rgb.a<1?` / ${round(rgb.a)}`:''})`; }
@@ -82,18 +87,22 @@ export function colorFamilies(variables: Variable[]) {
 // Keep each family's original lightness profile and step identifiers. Tailwind uses
 // OKLCH; the other presets retain their original HSL/HSV relationships.
 export function recolorFamily(tokens: Variable[], base: Variable, next: RGBA) {
-  const old = parseColor(base.displayValue)!;
+  const old = presetColor(base);
+  if (!old) return { [base.id]: colorValue(next, base) };
   const a = rgbToHsv(old), b = rgbToHsv(next), ao = oklch(old), bo = oklch(next);
   const relative = (n:number, original:number, target:number) => n<=original ? (original ? n/original*target : target) : target+(n-original)/(1-original || 1)*(1-target);
-  return Object.fromEntries(tokens.map(v=>{
-    const rgb=parseColor(v.displayValue)!;
-    if(v.id===base.id)return [v.id,colorValue(next,v)];
+  const edits: Record<string, string> = { [base.id]: colorValue(next, base) };
+  for (const v of tokens) {
+    if (v.id === base.id) continue;
+    const rgb = presetColor(v);
+    if (!rgb) continue;
     let result: RGBA;
     if(v.displayValue.startsWith('oklch')) {
       const c=oklch(rgb); result=fromOklch(relative(c.l,ao.l,bo.l),ao.c>.0001?c.c*bo.c/ao.c:bo.c, c.h+bo.h-ao.h,next.a);
     } else {
       const c=rgbToHsv(rgb); result=hsvToRgb({h:(c.h+b.h-a.h+360)%360,s:clamp(a.s?c.s*b.s/a.s:b.s),v:relative(c.v,a.v,b.v),a:next.a});
     }
-    return [v.id,colorValue(result,v)];
-  }));
+    edits[v.id] = colorValue(result, v);
+  }
+  return edits;
 }

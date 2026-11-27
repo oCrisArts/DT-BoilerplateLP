@@ -1,7 +1,7 @@
 import { GenerationResultScreen, type GenerationSnapshot } from './generation-result';
 import { prepareTokens } from '@/data/preset-contract/exports.mjs';
 import IconographyDemo from './IconographyDemo';
-import { colorFamilies, recolorFamily, parseColor, colorValue, hex } from '@/utils/color-values';
+import { colorFamilies, recolorFamily, parseColor, presetColor, colorValue, hex } from '@/utils/color-values';
 import { useEffect, useId, useRef, useState } from 'react';
 import { catalog, loadPreset } from '@/data/presets';
 import type { LoadedPreset, Module, ModuleId, Variable } from '@/data/preset-contract/types';
@@ -51,6 +51,10 @@ export default function PluginMockup({ initialModule, className = '' }: { initia
   useEffect(() => { content.current?.scrollTo(0, 0); }, [active, selected, source,generation]);
   const module = source?.modules.find(m => m.module === active);
   const value = (v: Variable) => edits[v.id] ?? v.displayValue;
+  const pickerValue = (v: Variable) => {
+    const rgb = parseColor(value(v)) ?? presetColor(v);
+    return rgb ? hex(rgb, false) : '#000000';
+  };
   const edit = (v: Variable, next: string) => { setEdits(prev => ({ ...prev, [v.id]: next })); setStatus(''); };
   const editFamily = (tokens: Variable[], base: Variable, next: string) => {
     const color = parseColor(next);
@@ -79,7 +83,7 @@ export default function PluginMockup({ initialModule, className = '' }: { initia
   };
   const tokenField = (v: Variable, onChange = (next: string) => edit(v, next)) => <label className="demo-token" key={v.id}>
     <span title={v.name}>{v.name}</span>
-    {v.type === 'COLOR' && <input aria-label={`${v.name} color picker`} type="color" value={/^#[\da-f]{6}$/i.test(value(v)) ? value(v) : hex(parseColor(value(v)) ?? parseColor(v.displayValue)!, false)} onChange={e => {
+    {v.type === 'COLOR' && <input aria-label={`${v.name} color picker`} type="color" value={pickerValue(v)} onChange={e => {
       onChange(e.target.value);
     }} style={{ background: value(v) }} />}
     <input aria-label={`${v.name} value`} type={v.type === 'FLOAT' ? 'number' : 'text'} step="any" value={v.type === 'FLOAT' ? Number.parseFloat(value(v)) : value(v)} onChange={e => {
@@ -120,7 +124,7 @@ export default function PluginMockup({ initialModule, className = '' }: { initia
         </> : module.module==='iconography'?<IconographyDemo module={module} edits={edits} onEdit={values=>setEdits(prev=>({...prev,...values}))}/> : module.submodules.filter(s => s.label.toLowerCase().includes(query.toLowerCase()) || s.variables.some(v => matches(v,query))).map((s,i) => {
           const list = s.variables.filter(v => s.label.toLowerCase().includes(query.toLowerCase()) || matches(v,query));
           return <details key={`${source?.preset.id}-${active}-${s.id}-${Boolean(query)}`} open={query ? true : i === 0}><summary>{s.label}</summary>
-            {active === 'colors' ? colorFamilies(s.variables).filter(({tokens}) => s.label.toLowerCase().includes(query.toLowerCase()) || tokens.some(v => matches(v,query))).map(({tokens,base}) => <div key={base.id} className="demo-color-family">{tokenField(base, next => editFamily(tokens,base,next))}{tokens.length > 1 && <><div className="demo-scale">{tokens.map(v => <label key={v.id} title={`${v.name}: ${value(v)}`}><input type="color" aria-label={`${v.name} scale color`} value={hex(parseColor(value(v)) ?? parseColor(v.displayValue)!, false)} onChange={e => edit(v,colorValue(parseColor(e.target.value)!,v))} style={{ background: value(v) }} /><span>{v.name.match(/(\d+)$/)?.[1]}</span></label>)}</div><details><summary>Edit individual tokens</summary>{tokens.map(v => tokenField(v))}</details></>}</div>) : list.map(v => <div key={v.id}>{tokenField(v)}
+            {active === 'colors' ? colorFamilies(s.variables).filter(({tokens}) => s.label.toLowerCase().includes(query.toLowerCase()) || tokens.some(v => matches(v,query))).map(({tokens,base}) => <div key={base.id} className="demo-color-family">{tokenField(base, next => editFamily(tokens,base,next))}{tokens.length > 1 && <><div className="demo-scale">{tokens.map(v => <label key={v.id} title={`${v.name}: ${value(v)}`}><input type="color" aria-label={`${v.name} scale color`} value={pickerValue(v)} onChange={e => edit(v,colorValue(parseColor(e.target.value)!,v))} style={{ background: value(v) }} /><span>{v.name.match(/(\d+)$/)?.[1]}</span></label>)}</div><details><summary>Edit individual tokens</summary>{tokens.map(v => tokenField(v))}</details></>}</div>) : list.map(v => <div key={v.id}>{tokenField(v)}
               {['space','spacing'].includes(s.id) && <div className="demo-spacing" style={{width:`${Math.max(1,Math.min(100,pixels(v,value(v))/2))}%`}} />}
               {s.id === 'radius' && <div className="demo-radius" style={{borderRadius:`${Math.max(0,Math.min(100,pixels(v,value(v))))}px`}} />}
               {s.id === 'grid' && /col(umn)?s?/i.test(v.name) && !v.unit && <div className="demo-grid" aria-label={`${value(v)} columns`} style={{gridTemplateColumns:`repeat(${Math.max(1,Math.min(24,Math.round(Number.parseFloat(value(v)))))},1fr)`}}>{Array.from({length:Math.max(1,Math.min(24,Math.round(Number.parseFloat(value(v)))))},(_,i) => <span key={i}/>)}</div>}

@@ -16,7 +16,7 @@ function AnalyticsRoutes() {
   useLayoutEffect(() => { trackPageView(pathname); }, [pathname]);
   return null;
 }
-initializeAnalytics();
+if (import.meta.env.VITE_ENABLE_BROWSER_ANALYTICS === 'true') initializeAnalytics();
 
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
