@@ -43,9 +43,17 @@ function checkoutContext() {
     pricing_version: ['legacy','new'].includes(String(data.pricing_version)) ? data.pricing_version : ACTIVE_PRICING_VERSION,
   };
 }
-function script(id: string, src: string) {
+function script(id: string, src: string, onFailure: () => void) {
   if (document.getElementById(id)) return;
-  const node=document.createElement('script');node.id=id;node.async=true;node.src=src;document.head.appendChild(node);
+  const node = document.createElement('script');
+  node.id = id;
+  node.async = true;
+  node.src = src;
+  node.onerror = () => {
+    node.remove();
+    onFailure();
+  };
+  document.head.appendChild(node);
 }
 export function initializeAnalytics() {
   if(initialized || typeof window==='undefined') return;
@@ -59,9 +67,9 @@ export function initializeAnalytics() {
   window._hjSettings={hjid:6735993,hjsv:6};
   safe(()=>window.gtag!('js',new Date()));
   safe(()=>window.gtag!('config',GA_MEASUREMENT_ID,{send_page_view:false,page_location:window.location.origin+window.location.pathname,...(debug?{debug_mode:true}:{})}));
-  script('starttokens-ga','https://www.googletagmanager.com/gtag/js?id='+GA_MEASUREMENT_ID);
-  script('starttokens-clarity','https://www.clarity.ms/tag/xbmw6k7sfz');
-  script('starttokens-hotjar','https://static.hotjar.com/c/hotjar-6735993.js?sv=6');
+  script('starttokens-ga','https://www.googletagmanager.com/gtag/js?id='+GA_MEASUREMENT_ID, () => { window.gtag = undefined; });
+  script('starttokens-clarity','https://www.clarity.ms/tag/xbmw6k7sfz', () => { window.clarity = undefined; });
+  script('starttokens-hotjar','https://static.hotjar.com/c/hotjar-6735993.js?sv=6', () => { window.hj = undefined; });
 }
 function trackEvent(name: EventName, extra: Context = {}) {
   if(typeof window==='undefined')return;
